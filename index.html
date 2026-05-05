@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="container" class="w-full h-screen bg-gray-700 flex flex-col gap-8 justify-center items-center border">
+        <h1 class="text-white text-8xl">WeChat</h1>
+        <div id="container-inner" class="flex w-[1300px] h-[50%] gap-5 justify-between items-end text-white">
+            <div id="firstInputWrapper">
+                <h2>Мария</h2>
+                <div class="border w-[350px] h-[50px] flex items-end">
+                    <input id="firstInput" type="text" placeholder="Сообщение..." class="flex-1 h-full p-2">
+                    <button id="firstSendMessageBtn"
+                        class="bg-gray-900 text-white py-1 px-2 h-full cursor-pointer">Отправить</button>
+                </div>
+            </div>
+            <div class="w-[600px] h-full border flex flex-col gap-3 p-5 bg-gray-900 overflow-y-auto overflow-x-hidden">
+                <div id="messagesContainer" class="flex flex-col gap-3"></div>
+                <div id="typingIndicator" class="text-gray-300 hidden"><span id="user"></span> печатает...</div>
+            </div>
+            <div id="secondInputWrapper">
+                <h2 class="text-end">Марк</h2>
+                <div class="border w-[350px] h-[50px] flex items-end">
+                    <input id="secondInput" type="text" placeholder="Сообщение..." class="flex-1 h-full p-2">
+                    <button id="secondSendMessageBtn"
+                        class="bg-gray-900 text-white py-1 px-2 h-full cursor-pointer">Отправить</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <template id="messageTemplate">
+        <div class="flex gap-2 items-center max-w-[95%] group">
+            <img src="" class="w-[36px] h-[36px] object-cover rounded-full">
+            <span class="bg-gray-700 p-2 rounded max-w-[85%] break-words"></span>
+            <div class="btnsBox text-white hidden group-hover:block">
+                <button class="editBtn"><i class="fa fa-pencil" aria-hidden="true"></i></button>
+                <button class="delBtn"><i class="fa fa-trash-o" aria-hidden="true"></i></button>
+            </div>
+            <button class="closeBtn hidden">close</button>
+        </div>
+    </template>
+    <script src="script.js"></script>
+</body>
+
+</html>
